@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title description">
+  <title id="title">My Parents — Medicine and Family Care</title>
+  <desc id="description">Promotional graphic showing the My Parents medicine reminder app, patient health profiles, appointment alerts, history, and privacy features.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10263e"/>
+      <stop offset="0.55" stop-color="#173b55"/>
+      <stop offset="1" stop-color="#126b71"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#56c6b3"/>
+      <stop offset="1" stop-color="#2c88b8"/>
+    </linearGradient>
+    <linearGradient id="phoneScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#edf3f8"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#071624" flood-opacity=".28"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#10263e" flood-opacity=".12"/>
+    </filter>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif}
+      .ink{fill:#19324b}
+      .muted{fill:#687b8d}
+      .white{fill:#fff}
+      .small{font-size:13px}
+      .tiny{font-size:11px}
+      .label{font-size:12px;font-weight:700;letter-spacing:.5px}
+      .card{fill:#fff;stroke:#e2eaf0;stroke-width:1}
+    </style>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#background)"/>
+  <circle cx="1010" cy="80" r="220" fill="#5ed5c0" opacity=".06"/>
+  <circle cx="70" cy="1190" r="270" fill="#58a7d6" opacity=".07"/>
+  <path d="M0 205h1080" stroke="#d7f0ef" stroke-opacity=".13"/>
+
+  <g transform="translate(70 56)">
+    <rect width="62" height="62" rx="18" fill="url(#accent)"/>
+    <path d="M17 33c0-7 9-11 14-4 5-7 14-3 14 4 0 8-14 17-14 17S17 41 17 33Z" fill="#fff"/>
+    <path d="M28 34h7l4-7 5 14 4-7h4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="150" y="91" class="white" font-size="46" font-weight="800" letter-spacing="-.8">My Parents</text>
+  <text x="152" y="126" fill="#b9d1df" font-size="17" font-weight="500">Medicine reminders • family health • appointments</text>
+  <rect x="814" y="72" width="196" height="42" rx="21" fill="#ffffff" fill-opacity=".1" stroke="#d8f1ed" stroke-opacity=".25"/>
+  <circle cx="838" cy="93" r="5" fill="#61d6ac"/>
+  <text x="853" y="98" fill="#d9f4ed" font-size="12" font-weight="800" letter-spacing="1">FAMILY CARE APP</text>
+
+  <text x="70" y="182" fill="#d2e3ed" font-size="15" font-weight="600">A caring, easy-to-use companion for everyday medicine routines.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="232" width="404" height="1018" rx="48" fill="#071624"/>
+    <rect x="82" y="242" width="384" height="998" rx="40" fill="#fff"/>
+    <rect x="216" y="251" width="118" height="20" rx="10" fill="#071624"/>
+    <rect x="88" y="276" width="372" height="956" rx="29" fill="url(#phoneScreen)"/>
+
+    <text x="108" y="301" class="ink" font-size="11" font-weight="700">9:41</text>
+    <g transform="translate(394 288)" fill="none" stroke="#233d55" stroke-width="2" stroke-linecap="round">
+      <path d="M0 12V8m6 4V5m6 7V2"/>
+      <path d="M23 5c4-4 10-4 14 0m-11 3c2-2 5-2 7 0m-4 4h1"/>
+    </g>
+    <rect x="435" y="292" width="16" height="9" rx="2" fill="none" stroke="#233d55" stroke-width="1.5"/>
+    <rect x="451" y="295" width="2" height="3" rx="1" fill="#233d55"/>
+    <rect x="437" y="294" width="10" height="5" rx="1" fill="#28a77e"/>
+
+    <rect x="88" y="314" width="372" height="106" fill="#17324d"/>
+    <text x="111" y="355" fill="#a4d8d1" font-size="10" font-weight="800" letter-spacing="1.3">FAMILY CARE • MEDICATIONS</text>
+    <text x="110" y="388" class="white" font-size="29" font-weight="800">My Parents</text>
+    <text x="111" y="406" fill="#c7d7e5" font-size="11">Medicine, reminders and care in one place</text>
+
+    <g filter="url(#softShadow)">
+      <rect x="105" y="436" width="108" height="72" rx="14" class="card"/>
+      <rect x="220" y="436" width="108" height="72" rx="14" class="card"/>
+      <rect x="335" y="436" width="108" height="72" rx="14" class="card"/>
+    </g>
+    <text x="119" y="459" class="muted tiny" font-weight="700">MEDICINES</text>
+    <text x="119" y="489" class="ink" font-size="25" font-weight="800">3</text>
+    <text x="234" y="459" class="muted tiny" font-weight="700">TAKEN</text>
+    <text x="234" y="489" fill="#14866d" font-size="25" font-weight="800">1</text>
+    <text x="349" y="459" class="muted tiny" font-weight="700">LEFT</text>
+    <text x="349" y="489" fill="#bd515a" font-size="25" font-weight="800">2</text>
+
+    <text x="106" y="539" class="ink" font-size="16" font-weight="800">Patient health profile</text>
+    <g filter="url(#softShadow)">
+      <rect x="104" y="552" width="340" height="146" rx="16" class="card"/>
+    </g>
+    <circle cx="139" cy="590" r="22" fill="#e2f2ef"/>
+    <path d="M126 599c2-8 7-12 13-12s11 4 13 12" fill="none" stroke="#2b8a80" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="139" cy="583" r="7" fill="#2b8a80"/>
+    <text x="173" y="581" class="ink" font-size="17" font-weight="800">Ami • Example profile</text>
+    <text x="173" y="601" class="muted small">Patient ID MP-DEMO • Age 62</text>
+    <rect x="120" y="619" width="91" height="27" rx="13" fill="#fbe8e8"/>
+    <text x="133" y="637" fill="#b44e55" font-size="11" font-weight="800">BP 120/80</text>
+    <rect x="219" y="619" width="83" height="27" rx="13" fill="#fff1d9"/>
+    <text x="232" y="637" fill="#a66c14" font-size="11" font-weight="800">Sugar 110</text>
+    <rect x="310" y="619" width="77" height="27" rx="13" fill="#e2f4ec"/>
+    <text x="324" y="637" fill="#25815f" font-size="11" font-weight="800">Heart 72</text>
+    <text x="120" y="674" class="muted tiny">Gender • temperature • weight • care notes • local photo</text>
+
+    <text x="106" y="729" class="ink" font-size="16" font-weight="800">Medicine schedule</text>
+    <g filter="url(#softShadow)">
+      <rect x="104" y="742" width="340" height="184" rx="16" class="card"/>
+    </g>
+    <circle cx="132" cy="775" r="16" fill="#e3f0fa"/>
+    <path d="M125 779a8 8 0 0 1 11-11l4 4a8 8 0 0 1-11 11Z" fill="none" stroke="#34779c" stroke-width="2"/>
+    <path d="m129 771 11 11" stroke="#34779c" stroke-width="2"/>
+    <text x="158" y="774" class="ink" font-size="16" font-weight="800">Insulin</text>
+    <text x="158" y="793" class="muted small">10 units • 24 of 30 days left</text>
+    <rect x="120" y="810" width="308" height="1" fill="#e4ebf0"/>
+    <text x="120" y="834" class="label" fill="#465f74">DAILY REMINDERS</text>
+    <rect x="120" y="847" width="88" height="43" rx="10" fill="#f1f7fa"/>
+    <rect x="220" y="847" width="88" height="43" rx="10" fill="#f1f7fa"/>
+    <rect x="320" y="847" width="88" height="43" rx="10" fill="#f1f7fa"/>
+    <text x="138" y="864" class="muted tiny">1st time</text>
+    <text x="139" y="880" class="ink" font-size="12" font-weight="800">08:00</text>
+    <text x="238" y="864" class="muted tiny">2nd time</text>
+    <text x="239" y="880" class="ink" font-size="12" font-weight="800">14:00</text>
+    <text x="337" y="864" class="muted tiny">3rd time</text>
+    <text x="339" y="880" class="ink" font-size="12" font-weight="800">21:00</text>
+    <text x="120" y="911" class="muted tiny">Choose 1, 2, or 3 daily reminder times</text>
+
+    <g filter="url(#softShadow)">
+      <rect x="104" y="940" width="340" height="104" rx="16" fill="#fff8e6" stroke="#f4e4b7"/>
+    </g>
+    <circle cx="130" cy="970" r="12" fill="#f3c858"/>
+    <path d="M130 962v9l6 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text x="153" y="972" class="ink" font-size="14" font-weight="800">Doctor appointment</text>
+    <text x="120" y="997" class="muted small">2-hour reminder • next checkup date</text>
+    <text x="120" y="1023" fill="#8d681d" class="tiny" font-weight="700">Doctor notes saved with the patient record</text>
+
+    <rect x="104" y="1058" width="340" height="70" rx="15" fill="#e9f1f7"/>
+    <text x="120" y="1082" class="ink" font-size="12" font-weight="800">Search • History • Medicine filters</text>
+    <text x="120" y="1102" class="muted tiny">Active • completed • low stock • taken • missed</text>
+    <rect x="104" y="1143" width="161" height="43" rx="13" fill="#168477"/>
+    <rect x="275" y="1143" width="169" height="43" rx="13" fill="#245b7a"/>
+    <text x="125" y="1170" class="white" font-size="12" font-weight="800">WhatsApp / SMS</text>
+    <text x="298" y="1170" class="white" font-size="12" font-weight="800">Call doctor</text>
+    <text x="274" y="1212" class="muted tiny">Tap Send to share a prepared message</text>
+  </g>
+
+  <g transform="translate(526 232)">
+    <text x="0" y="15" fill="#9bd9cf" font-size="11" font-weight="800" letter-spacing="1.6">BUILT FOR EVERYDAY CARE</text>
+    <text x="0" y="55" class="white" font-size="29" font-weight="800">Everything in one place</text>
+
+    <g transform="translate(0 88)">
+      <rect width="484" height="116" rx="17" fill="#fff" fill-opacity=".97"/>
+      <circle cx="36" cy="37" r="20" fill="#e3f4f0"/>
+      <path d="M36 25v12l9 5" fill="none" stroke="#168477" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="70" y="34" class="ink" font-size="16" font-weight="800">Flexible medicine reminders</text>
+      <text x="70" y="57" class="muted small">Set 1, 2, or 3 daily times with a ringing alarm</text>
+      <text x="70" y="79" class="muted small">Track course length, doses left, and low stock</text>
+      <text x="70" y="100" fill="#168477" class="tiny" font-weight="700">3 • 5 • 7 • 10 • 14 • 15 • 21 • 30 days</text>
+    </g>
+
+    <g transform="translate(0 220)">
+      <rect width="484" height="116" rx="17" fill="#fff" fill-opacity=".97"/>
+      <circle cx="36" cy="37" r="20" fill="#e7effa"/>
+      <path d="M27 33h18M36 24v18M29 47h14" fill="none" stroke="#3976a2" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="70" y="34" class="ink" font-size="16" font-weight="800">Patient health profiles</text>
+      <text x="70" y="57" class="muted small">Age, gender, BP, sugar, heart rate, temperature</text>
+      <text x="70" y="79" class="muted small">Weight, care notes, patient ID, and device-stored photo</text>
+      <text x="70" y="101" fill="#3976a2" class="tiny" font-weight="700">Search profiles by name, ID, or care note</text>
+    </g>
+
+    <g transform="translate(0 352)">
+      <rect width="484" height="116" rx="17" fill="#fff" fill-opacity=".97"/>
+      <circle cx="36" cy="37" r="20" fill="#fff2dc"/>
+      <path d="M27 29h18v18H27zM31 25v8m10-8v8M31 38h10" fill="none" stroke="#bb811e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="70" y="34" class="ink" font-size="16" font-weight="800">Doctor &amp; appointment tools</text>
+      <text x="70" y="57" class="muted small">Save doctor contact, notes, and next checkup date</text>
+      <text x="70" y="79" class="muted small">Upcoming appointments with a 2-hour-before alert</text>
+      <text x="70" y="101" fill="#a66c14" class="tiny" font-weight="700">Call or open a prefilled WhatsApp message</text>
+    </g>
+
+    <g transform="translate(0 484)">
+      <rect width="484" height="116" rx="17" fill="#fff" fill-opacity=".97"/>
+      <circle cx="36" cy="37" r="20" fill="#f0eafa"/>
+      <path d="M27 29h18v19H27zM31 35h10M31 40h8" fill="none" stroke="#8058a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="70" y="34" class="ink" font-size="16" font-weight="800">History &amp; progress at a glance</text>
+      <text x="70" y="57" class="muted small">Dashboard counts taken, remaining, and missed doses</text>
+      <text x="70" y="79" class="muted small">Review medicine history and filter active or completed</text>
+      <text x="70" y="101" fill="#8058a8" class="tiny" font-weight="700">Low-stock warnings help with refill planning</text>
+    </g>
+
+    <g transform="translate(0 616)">
+      <rect width="484" height="116" rx="17" fill="#fff" fill-opacity=".97"/>
+      <circle cx="36" cy="37" r="20" fill="#e8f4ec"/>
+      <path d="M36 24 47 28v8c0 8-11 14-11 14S25 44 25 36v-8z" fill="none" stroke="#37815e" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="m31 36 4 4 7-8" fill="none" stroke="#37815e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="70" y="34" class="ink" font-size="16" font-weight="800">Private by default</text>
+      <text x="70" y="57" class="muted small">Profiles, notes, and photos stay in this browser</text>
+      <text x="70" y="79" class="muted small">No automatic SMS or WhatsApp messages are sent</text>
+      <text x="70" y="101" fill="#37815e" class="tiny" font-weight="700">Review and tap Send yourself before sharing</text>
+    </g>
+
+    <g transform="translate(0 748)">
+      <rect width="484" height="98" rx="17" fill="#d7eee9" fill-opacity=".98"/>
+      <circle cx="37" cy="38" r="20" fill="#fff" fill-opacity=".72"/>
+      <path d="M29 30h16v16H29zM33 26h8M33 50h8" fill="none" stroke="#168477" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="70" y="34" class="ink" font-size="16" font-weight="800">Installable app • works on mobile</text>
+      <text x="70" y="58" class="muted small">Live local clock, language options, patient filters</text>
+      <text x="70" y="79" fill="#237b70" class="tiny" font-weight="700">Keep the app open for alarms and appointment alerts</text>
+    </g>
+  </g>
+
+  <path d="M70 1274h940" stroke="#d7f0ef" stroke-opacity=".2"/>
+  <text x="70" y="1310" fill="#eaf4f6" font-size="13" font-weight="700">MY PARENTS</text>
+  <text x="1008" y="1310" fill="#b9d1df" font-size="12" text-anchor="end">A little reminder. A lot of care.</text>
+  <text x="70" y="1332" fill="#a9c2d0" font-size="10">Reminders depend on browser notifications and the app staying open. Medical data is stored locally on this device.</text>
+</svg>
