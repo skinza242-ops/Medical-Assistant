@@ -1,144 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <title>My Parents - Family Care</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--navy:#17324d;--navy2:#204765;--blue:#246bfd;--blue2:#eaf1ff;--ink:#172033;--muted:#69758a;--line:#e6ebf3;--canvas:#f2f5f9;--white:#fff;--green:#18864b;--red:#d94a4a;--amber:#c58a12}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .app-shell{max-width:1180px;margin:auto;padding:20px}.top{position:relative;overflow:hidden;background:linear-gradient(120deg,#17324d 0%,#204765 58%,#2a5b84 100%);color:white;border-radius:22px;padding:25px 28px 22px;box-shadow:0 16px 36px rgba(23,50,77,.16)}
+    .top:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-140px;top:-190px;background:rgba(255,255,255,.055)}.brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#bcd2e6}.top h1{margin:4px 0 3px;font-size:29px;letter-spacing:-.7px}.top-sub{margin:0;color:#d5e3ef;font-size:13px}
+    .auth-actions{display:flex;gap:8px}.auth-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:white;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}
+    .settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.settings label{display:grid;gap:6px;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#bcd2e6}.settings select{height:43px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.10);color:white;padding:0 12px}.settings option{color:var(--ink)}
+    .dashboard{margin-top:18px}.dashboard-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dashboard-head h2{margin:0;font-size:17px}.dashboard-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .clock-card{display:flex;align-items:center;gap:12px}.clock-card time{font-size:21px;font-weight:800}.clock-card span{display:block;color:var(--muted);font-size:11px}.clock-zone{text-align:right}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.dash{min-height:92px;background:white;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(23,50,77,.045)}
+    .dash-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--blue2);font-size:18px}.dash b{display:block;font-size:23px}.dash small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.7px}.dash:nth-child(2) .dash-icon{background:#e9f7ef}.dash:nth-child(3) .dash-icon{background:#fff5df}.dash:nth-child(4) .dash-icon{background:#feecec}
+    .action-row{display:flex;gap:8px;margin:12px 0}.action-row button{height:42px;border-radius:10px;border:1px solid var(--line);background:white;color:var(--ink);font-weight:800;padding:0 14px}.action-row button.active{border-color:var(--blue);background:var(--blue);color:white}
+    .alert-box{display:none;border:1px solid #f1c7a1;background:#fff9ef;border-radius:12px;padding:12px;margin:12px 0}.alert-actions{display:flex;gap:8px;margin-top:8px}.alert-actions button,.alert-actions a{flex:1;text-decoration:none}.alert-actions button{height:40px;border:0;border-radius:8px;font-weight:800}
+    .grid-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(23,50,77,.045);margin-bottom:16px}
+    .card h2,.card h3{margin:0 0 14px;font-size:17px}.section-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.section-head h2{margin:0;border:0;padding:0}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid.three{grid-template-columns:repeat(3,1fr)}.full{grid-column:1/-1}
+    input,select,textarea{width:100%;border:1px solid #dfe5ef;border-radius:9px;background:white;color:var(--ink);padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:#86aaf2;box-shadow:0 0 0 3px rgba(36,107,253,.08)}textarea{min-height:82px;resize:vertical}
+    label.field-label{display:block;font-size:11px;font-weight:800;color:#5d6879;margin-bottom:6px}.section-note{font-size:12px;color:var(--muted);line-height:1.7}.upload{border:1px dashed #ccd5e3;border-radius:10px;padding:10px;background:#fafcff}.upload input{padding:6px;border:0}
+    .primary,.green,.blue,.red,.wapp,.outline{width:100%;min-height:42px;border:0;border-radius:9px;font-weight:800}.primary,.blue{background:var(--blue);color:white}.green{background:#e9f7ef;color:#137b43}.red{background:#fdecec;color:#bd3b3b}.wapp{background:#e7f8ef;color:#147a48}.outline{border:1px solid var(--line);background:white;color:var(--ink)}
+    .button-row{display:flex;gap:8px;margin-top:12px}.button-row>*{flex:1}.photo-preview{width:78px;height:78px;border-radius:12px;object-fit:cover;display:none;margin-top:8px;border:2px solid #edf1f7}
+    .health-list,.appointment-list,.directory-list,.history-box,.medicine-list{margin-top:10px}.health-item,.appointment-item,.directory-item,.history-item,.item{border:1px solid #edf1f7;background:#fafbfd;border-radius:10px;padding:11px;margin-top:8px;font-size:12px}.directory-item{display:flex;justify-content:space-between;align-items:center}.directory-item button{width:auto;min-height:34px;padding:0 10px}
+    .patient-record{background:#f7f9fd;border:1px solid #edf1f7;border-radius:10px;padding:10px;margin-top:10px;font-size:12px}.patient-record img,.thumb,.pres{width:70px;height:70px;object-fit:cover;border-radius:9px;margin:0 8px 8px 0}.medicine-list{display:grid;gap:10px}.item.done{opacity:.66}.medicine-actions{display:flex;gap:6px;margin-top:8px}.medicine-actions button,.medicine-actions a{flex:1}.medicine-actions button{min-height:38px}
+    #timesWrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.filter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.stock-warning .warn{border:1px solid #fde0e0;background:#fff5f5;color:#8b3434;border-radius:9px;padding:9px;margin-top:8px}.stock-warning .warn.low{border-color:#dbe5f1;background:#f8fafc;color:#526176}
+    dialog{border:0;border-radius:16px;padding:0;width:min(430px,calc(100% - 30px));box-shadow:0 20px 60px rgba(15,23,42,.25)}dialog::backdrop{background:rgba(15,23,42,.45)}.dialog-inner{padding:22px}.dialog-head{display:flex;justify-content:space-between}.dialog-head button{border:0;background:#eef2f7;border-radius:8px;width:34px;height:34px}.dialog-grid{display:grid;gap:10px}.dialog-grid input{height:44px}.form-error{color:#b42318;font-size:12px}
+    [hidden]{display:none!important}.app-footer{text-align:center;color:#98a2b3;font-size:12px;padding:18px}
+    @media(max-width:900px){.grid-main{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.brand-row{flex-direction:column}.clock-card{margin-top:10px}.dashboard-head{align-items:flex-end}}
+    @media(max-width:600px){.app-shell{padding:8px}.top{padding:20px 16px;border-radius:16px}.top h1{font-size:22px}.settings{grid-template-columns:1fr}.stats{gap:7px}.dash{min-height:78px;padding:12px}.dash-icon{width:36px;height:36px}.dash b{font-size:19px}.dashboard-head{display:block}.clock-card{margin-top:12px}.action-row{overflow:auto}.action-row button{white-space:nowrap}.card{padding:15px}.form-grid,.form-grid.three,.filter-grid{grid-template-columns:1fr}.medicine-actions{flex-wrap:wrap}.medicine-actions>*{flex-basis:45%}#timesWrap{grid-template-columns:1fr}.clock-zone{text-align:left}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top">
+      <div class="brand-row">
+        <div>
+          <div class="eyebrow">Family Care • Medications</div>
+          <h1 id="appTitle">💊 My Parents</h1>
+          <p class="top-sub" id="appSub">Patient • Doctor • Medicine • Alarm</p>
+        </div>
+        <div class="auth-actions"><a class="auth-btn" href="my-parents-app-promo.svg" target="_blank" rel="noopener" style="text-decoration:none">🖼️ App Poster</a><button id="authBtn" class="auth-btn" type="button">Caregiver sign in</button><button id="authLogoutBtn" class="auth-btn" type="button" hidden>Sign out</button></div>
+      </div>
+      <div class="settings">
+        <label>LANGUAGE<select id="lang" onchange="setLang()" aria-label="Language">
+          <option value="roman">Roman Urdu</option><option value="en">English</option><option value="ur">اردو - Urdu</option><option value="ar">العربية</option><option value="zh">中文</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="ms">Bahasa Melayu</option><option value="hi">हिन्दी</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="fr">Français</option>
+        </select></label>
+        <label>COUNTRY<select id="country" onchange="saveCountry()" aria-label="Country">
+          <option value="92">🇵🇰 Pakistan +92</option><option value="91">🇮🇳 India +91</option><option value="971">🇦🇪 UAE +971</option><option value="44">🇬🇧 UK +44</option><option value="1">🇺🇸 USA +1</option><option value="966">🇸🇦 Saudi +966</option><option value="90">🇹🇷 Turkey +90</option><option value="34">🇪🇸 Spain +34</option><option value="60">🇲🇾 Malaysia +60</option><option value="39">🇮🇹 Italy +39</option><option value="81">🇯🇵 Japan +81</option><option value="33">🇫🇷 France +33</option>
+        </select></label>
+      </div>
+    </header>
 
-<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
-<html lang="ur"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>Behn, *$200 wali Premium App* me *Palm Story* aayegi, aur sari *Facilities* aayengi. Ab main *ek bar* hi *poora code* de rahi hun, jisme:
+    <main class="dashboard">
+      <div class="dashboard-head">
+        <div><h2>Personal Care Dashboard</h2><p>Medication schedules, reminders and care in one place.</p></div>
+        <div class="clock-card"><span style="font-size:20px">◷</span><div><time id="clockTime">--:--:--</time><span id="clockDate">Loading date</span></div><div class="clock-zone"><span id="clockZone">LOCAL TIME</span></div></div>
+      </div>
+      <section class="stats" aria-label="Medicine statistics">
+        <div class="dash"><div class="dash-icon">💊</div><div><b id="t1">0</b><small>TOTAL</small></div></div>
+        <div class="dash"><div class="dash-icon">✅</div><div><b id="t2">0</b><small>TAKEN</small></div></div>
+        <div class="dash"><div class="dash-icon">⏰</div><div><b id="t3">0</b><small>LEFT</small></div></div>
+        <div class="dash"><div class="dash-icon">❌</div><div><b id="t4">0</b><small>MISSED</small></div></div>
+      </section>
+      <div class="action-row"><button id="tabBtn1" class="active" type="button">➕ Add Medicine</button><button id="tabBtn2" type="button">📜 View History</button><button id="notifyBtn" type="button">🔔 Turn ON Notifications</button><button id="testBtn" type="button">🔊 TEST ALARM</button></div>
+      <div id="stockWarn" class="stock-warning"></div>
+      <div id="alertBox" class="alert-box"><b id="alertTitle"></b><p id="alertText"></p><div class="alert-actions"><button id="btnTaken" type="button" onclick="markAlertTaken()">✅ TAKEN - STOP ALARM</button><a id="waLink" href="#" target="_blank"><button type="button">📱 WhatsApp</button></a><a id="smsLink" href="#"><button type="button">SMS</button></a></div></div>
 
-- 👉 *Hath Ki Lakeer* - Heart Line, Life Line, Fate Line
-- 👉 *Palm Story* - Aapki Qismat Ki Kahani
-- 👉 *WhatsApp Paid Reading* - Rs 500 ke liye
-- 👉 *Country / Gender / Hand* - Aapke Sawal Ke Mutabiq
-- 👉 *Full Source Code* - HTML, CSS, JavaScript
+      <div class="grid-main">
+        <div>
+          <section id="tab1" class="card" style="display:grid">
+            <div class="section-head"><h2 id="h1">1. Patient + Doctor</h2></div>
+            <div class="form-grid">
+              <div><label class="field-label" id="patientSelectLabel">Saved Patient</label><select id="patientSelect"><option value="">Select saved patient</option></select></div>
+              <div><label class="field-label" id="patientPhotoLabel">Patient photo - stored on this device</label><div class="upload"><input id="patientPhoto" type="file" accept="image/*"></div></div>
+              <div><input id="pname" placeholder="Parent Name - e.g. Mom"></div><div><input id="pnum" placeholder="Parent WhatsApp No"></div>
+              <div><input id="pAge" placeholder="Age - optional"></div><div><select id="pGender"><option value="">Gender - optional</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other / prefer not to say</option></select></div>
+              <div><input id="pBp" placeholder="Blood pressure - e.g. 120/80"></div><div><input id="pSugar" placeholder="Blood sugar - optional"></div>
+              <div><input id="pHeart" placeholder="Heart rate - optional"></div><div><input id="pTemp" placeholder="Temperature - optional"></div>
+              <div><input id="pWeight" placeholder="Weight - optional"></div><div><textarea id="pCareNotes" placeholder="Health conditions / care notes - optional"></textarea></div>
+              <div class="full"><img id="patientPhotoPreview" class="photo-preview" alt="Patient preview"></div>
+              <div class="full button-row"><button id="savePatientBtn" class="primary" type="button">💾 Save/Update Patient</button><button id="deletePatientBtn" class="red" type="button">🗑️ Delete Patient</button></div>
+            </div>
+            <div id="patientRecord" class="patient-record"></div>
 
-*$200 Wala Premium Code - Copy Karo:*
-```
+            <h3 id="healthCheckTitle" style="margin-top:18px">🩺 Daily Health Check</h3>
+            <div class="form-grid">
+              <input id="healthBp" placeholder="Blood pressure - 120/80"><input id="healthSugar" placeholder="Blood sugar"><input id="healthHeart" placeholder="Heart rate"><input id="healthWeight" placeholder="Weight"><input id="healthTemp" placeholder="Temperature"><input id="healthDate" type="date" aria-label="Health check date"><textarea id="healthNote" class="full" placeholder="Doctor note or how the patient feels"></textarea>
+            </div>
+            <button id="saveHealthCheckBtn" class="primary" type="button" style="margin-top:10px">✅ Save Health Check</button><div id="healthHistory" class="health-list"></div>
 
+            <h3 id="doctorNotesTitle" style="margin-top:18px">🩺 Doctor notes</h3>
+            <div class="form-grid"><input id="dname" placeholder="Doctor Name"><input id="dnum" placeholder="Doctor Number"><select id="doctorCountry" aria-label="Doctor country"><option value="92">🇵🇰 Pakistan +92</option><option value="91">🇮🇳 India +91</option><option value="971">🇦🇪 UAE +971</option><option value="44">🇬🇧 UK +44</option><option value="1">🇺🇸 USA +1</option><option value="966">🇸🇦 Saudi +966</option></select><div><label id="doctorReviewLabel" class="field-label">Next checkup - optional</label><input id="doctorNextDate" type="date"></div><textarea id="doctorNote" class="full" placeholder="Care instructions or prescription notes - optional"></textarea></div>
+            <button id="saveDoctorBtn" class="primary" type="button" style="margin-top:10px">💾 Save Doctor</button><button id="saveDoctorNotesBtn" class="outline" type="button" style="margin-top:8px">💾 Save Doctor Notes</button><div id="doctorNotesSaved" class="section-note"></div><div id="doctorBox"></div>
 
+            <h3 id="appointmentTitle" style="margin-top:18px">📅 Doctor Appointment</h3><p id="appointmentNote" class="section-note">Reminder rings 2 hours before. Keep the app open.</p>
+            <div class="form-grid"><input id="apptDate" type="date" aria-label="Appointment date"><input id="apptTime" type="time" aria-label="Appointment time"><input id="apptReason" class="full" placeholder="Appointment reason - e.g. checkup"></div>
+            <button id="saveAppointmentBtn" class="primary" type="button" style="margin-top:10px">📅 Save Appointment</button><div id="appointmentList" class="appointment-list"></div>
 
+            <h3 id="patientDirectoryTitle" style="margin-top:18px">👥 Patient overview</h3>
+            <div class="form-grid"><input id="patientSearch" class="full" placeholder="Search by name, ID, or care note"></div><div style="display:flex;gap:8px;margin-top:8px"><span id="patientCount" class="outline" style="padding:10px;text-align:center">0 patients</span><span id="todayAppointmentCount" class="outline" style="padding:10px;text-align:center">0 appointments today</span></div><div id="patientDirectoryList" class="directory-list"></div>
+          </section>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Palm World - Hath Ki Lakeer</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:linear-gradient(#0f0c29,#302b63);color:#fff;min-height:100vh;padding-bottom:90px}
-.top{display:flex;justify-content:space-between;padding:12px 15px;font-size:13px;font-weight:bold}
-.top span{background:#ffcc00;color:#000;padding:5px 10px;border-radius:20px}
-.hero{text-align:center;padding:5px 15px 15px}
-.hero h1{font-size:32px;color:#ffcc00}
-.card{background:#fff;color:#222;max-width:500px;margin:0 auto 20px;padding:20px;border-radius:24px}
-.camBox{position:relative;background:#111;border-radius:18px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;text-align:center}
-#video,#previewImg{width:100%;max-height:360px;object-fit:cover;display:none}
-#placeholder{padding:30px 15px;color:#fff}
-#placeholder div{font-size:50px}
-.btn{width:100%;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-.btn-cam{background:#ff9800;color:#fff;font-size:18px}
-.btn-cap{background:#00a651;color:#fff;display:none}
-.btn-read{background:#7b2ff7;color:#fff;font-size:19px;margin-top:15px;border:3px solid #ffcc00}
-label{font-weight:bold;font-size:13px;display:block;margin-top:14px}
-select,input{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:11px;font-size:14px;background:#f9f9f9}
-.row{display:flex;gap:10px}.row>div{flex:1}
-#loading{display:none;text-align:center;padding:15px;font-weight:bold;color:#7b2ff7}
-#result{display:none;margin-top:16px;background:#f8f0ff;padding:15px;border-radius:15px}
-.lineBox{background:#fff;border-radius:14px;padding:12px;margin-top:10px;border:1px solid #e5d9ff}
-.lineBox b{color:#7b2ff7}
-.sticky{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -5px 20px rgba(0,0,0,.3);z-index:99}
-.sticky button{background:#7b2ff7;color:#fff;width:100%;border:none;padding:16px;border-radius:14px;font-size:19px;font-weight:bold}
-</style>
-<!-- Code injected by live-server -->
-<script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-</script>
+          <section id="tab2" class="card" style="display:none">
+            <div class="section-head"><h2 id="historyTitle">📜 Medicine History</h2><button id="clearHistoryBtn" class="outline" type="button" style="width:auto">🗑️ Clear History</button></div>
+            <p id="historyIntro" class="section-note">View taken and missed medicine records here.</p><div id="historyBox" class="history-box"></div>
+          </section>
+        </div>
 
+        <aside>
+          <section class="card">
+            <div class="section-head"><h2 id="h2">2. Medicine Details</h2></div>
+            <div class="form-grid">
+              <input id="medName" class="full" placeholder="Medicine name">
+              <div><label id="qtyLabel" class="field-label">💊 How Many Medicines?</label><input id="qty" type="number" min="0" value="30"></div>
+              <div><label id="daysLabel" class="field-label">📅 For How Many Days?</label><select id="days"><option value="3">3 Days</option><option value="5">5 Days</option><option value="7">7 Days</option><option value="10">10 Days</option><option value="15">15 Days</option><option value="14">2 Weeks - 14 Days</option><option value="21">3 Weeks - 21 Days</option><option value="30">1 Month - 30 Days</option></select></div>
+              <div><label id="remainingLabel" class="field-label">⏳ How Many Days Left?</label><select id="remainingDays"></select></div>
+              <div><label class="field-label" id="timesLabel">How Many Times A Day?</label><select id="perDay"><option value="1">1 Time - 1 daily reminder</option><option value="2">2 Times - 2 daily reminders</option><option value="3" selected>3 Times - 3 daily reminders</option></select></div>
+              <div class="full" id="timesWrap"></div><p id="timesNote" class="section-note full">All three reminders repeat daily for the course duration you select.</p>
+              <input id="dose" class="full" placeholder="Dose - 1 Tablet / 1 Injection">
+              <div class="upload full"><label id="medPhotoLabel" class="field-label">📸 Medicine Photo - For Identification</label><input id="medFile" type="file" accept="image/*"></div>
+              <img id="medPreview" class="photo-preview full" alt="Medicine preview">
+              <div class="upload full"><label id="presLabel" class="field-label">📸 Prescription Photo - Take with Camera</label><input id="presFile" type="file" accept="image/*"></div>
+              <img id="presPreview" class="photo-preview full" alt="Prescription preview">
+              <div class="full"><label class="field-label">Ringtone</label><select id="ringtone"><option>Default Alarm 🔔</option><option>Azan Tone</option><option>Soft Beep</option><option>Loud Ring</option></select></div>
+              <button id="addMedBtn" class="primary full" type="button">➕ Save Medicine - Set Reminder</button><button id="btnClear" class="outline full" type="button" onclick="clearAll()">🗑️ Clear All</button><button id="clearBtn" type="button" hidden>Clear</button><button id="installBtn" type="button" hidden>Install</button>
+              <p id="stockNote" class="section-note full"></p>
+            </div>
+          </section>
+          <section class="card">
+            <div class="section-head"><h2>Medication List</h2></div>
+            <div class="filter-grid"><input id="medicineSearch" placeholder="Search medicine"><select id="medicinePatientFilter"><option value="">All patients</option></select><select id="medicineStatusFilter"><option value="all">All</option><option value="active">Active</option><option value="completed">Completed</option><option value="low">Low stock</option></select></div>
+            <div id="list" class="medicine-list"></div>
+          </section>
+        </aside>
+      </div>
+      <p id="appNote" class="section-note"></p>
+    </main>
+    <footer id="appFooter" class="app-footer">Made with care</footer>
+  </div>
 
-<div class="top"><span>✋ PALM WORLD</span><span>⭐ 4.9 | 1M+ Users</span></div>
-<div class="hero"><h1>Hath Ki Lakeer</h1><p>Camera Se Photo Lo - Reading Paao</p></div>
-<div class="card">
-<h3 style="text-align:center">Step 1 - Hath Ki Photo Lo</h3>
-<p style="text-align:center;color:#666;font-size:13px">Photo aate hi neeche Reading aa jayegi</p>
-<div class="camBox">
-<div id="placeholder"><div>📸</div><b>Camera Se Hath Ki Photo Lein</b><p style="font-size:13px;margin-top:8px">Seedha hath, saaf roshni me</p></div>
-<video id="video" autoplay="" playsinline=""></video>
-<img id="previewImg">
-</div>
-<button class="btn btn-cam" onclick="openCamera()">📷 CAMERA KHOLO</button>
-<button class="btn btn-cap" id="capBtn" onclick="takePhoto()">✅ PHOTO LO - CAPTURE</button>
-<label>Ya Gallery Se Photo Chunein</label>
-<input type="file" id="gallery" accept="image/*">
-<div class="row"><div><label>Country</label><select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>UK</option><option>Other</option></select></div><div><label>Gender</label><select id="gender"><option>Larki / Female</option><option>Larka / Male</option></select></div></div>
-<div class="row"><div><label>Hath</label><select id="hand"><option>Right Hath</option><option>Left Hath</option></select></div><div><label>Sawal</label><select id="ques"><option>Shadi / Love</option><option>Paisa / Career</option><option>Sehat / Health</option><option>Future</option></select></div></div>
-<button class="btn btn-read" onclick="startReading()">🔮 MERI READING DEKHEIN - YAHAN DABAO</button>
-<div id="loading">🔍 Aapki Lakeerein Parhi Ja Rahi Hain...<br><br>Thora Intezar Karein...</div>
-<div id="result">
-<h3 style="color:#7b2ff7;text-align:center">✨ Aapki Reading Aa Gayi!</h3>
-<p id="mainText" style="line-height:1.6;font-size:14px;margin-top:10px"></p>
-<div class="lineBox"><b>❤️ Heart Line - Mohabbat - 88%</b><p id="heartTxt" style="font-size:13px"></p></div>
-<div class="lineBox"><b>🧠 Head Line - Career - 82%</b><p id="headTxt" style="font-size:13px"></p></div>
-<div class="lineBox"><b>🌿 Life Line - Sehat - 91%</b><p id="lifeTxt" style="font-size:13px"></p></div>
-<div class="lineBox"><b>💰 Fate Line - Paisa - 78%</b><p id="fateTxt" style="font-size:13px"></p></div>
-<a href="https://wa.me/923001234567?text=Salam%20Mujhe%20Full%20Reading%20Chahiye" style="display:block;text-align:center;background:#25D366;color:white;padding:14px;border-radius:12px;font-weight:bold;text-decoration:none;margin-top:12px;">💬 Full Reading Ke Liye WhatsApp Karein - Rs 500</a>
-</div>
-</div>
-<div class="sticky"><button onclick="startReading()">🔮 MERI READING DEKHEIN 👆</button></div>
-<canvas id="canvas" style="display:none"></canvas>
-<script>
-let stream=null;
-async function openCamera(){
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
- let v=document.getElementById('video'); v.srcObject=stream; v.style.display='block';
- document.getElementById('placeholder').style.display='none';
- document.getElementById('previewImg').style.display='none';
- document.getElementById('capBtn').style.display='block';
- }catch(e){alert('Camera Allow Karo!');}
-}
-function takePhoto(){
- let v=document.getElementById('video'); let c=document.getElementById('canvas');
- c.width=v.videoWidth||640; c.height=v.videoHeight||480;
- c.getContext('2d').drawImage(v,0,0,c.width,c.height);
- let img=document.getElementById('previewImg'); img.src=c.toDataURL('image/jpeg'); img.style.display='block';
- v.style.display='none'; document.getElementById('capBtn').style.display='none';
- if(stream) stream.getTracks().forEach(t=>t.stop());
- alert('Photo Ho Gayi! Ab Neeche MERI READING DEKHEIN Dabao');
-}
-document.getElementById('gallery').addEventListener('change',function(){
- let f=this.files[0]; if(!f) return;
- let img=document.getElementById('previewImg'); img.src=URL.createObjectURL(f); img.style.display='block';
- document.getElementById('placeholder').style.display='none';
- document.getElementById('video').style.display='none';
- alert('Photo Aa Gayi! Ab MERI READING DEKHEIN Dabao');
-});
-function startReading(){
- let img=document.getElementById('previewImg');
- if(!img.src || img.src=="
-```</script></body></html>
+  <dialog id="authDialog"><div class="dialog-inner">
+    <div class="dialog-head"><h3 id="authTitle">Caregiver sign in</h3><button id="authCloseBtn" type="button">✕</button></div>
+    <form id="loginForm" class="dialog-grid"><input id="authEmail" type="email" placeholder="Email" required><input id="authPassword" type="password" placeholder="Password" required><button class="primary" type="submit">Sign in</button><p id="loginError" class="form-error"></p><button id="createAccountLink" class="outline" type="button">Create caregiver account</button></form>
+    <form id="createAccountForm" class="dialog-grid" hidden><input id="accountName" placeholder="Full name" required><input id="accountEmail" type="email" placeholder="Email" required><input id="accountPassword" type="password" placeholder="Password" required><button class="primary" type="submit">Create account</button><p id="createAccountError" class="form-error"></p><button id="backToLoginBtn" class="outline" type="button">Back to sign in</button></form>
+    <p id="authUser" class="section-note"></p>
+  </div></dialog>
+
+  <input id="cloudApiUrl" type="hidden">
+  <script src="api-client.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="frontend-style.js"></script>
+</body>
+</html>
